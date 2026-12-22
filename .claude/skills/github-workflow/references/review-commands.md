@@ -49,13 +49,6 @@ gh api repos/{owner}/{repo}/pulls/{pr}/reviews \
   --jq '.[] | {id: .id, state: .state, user: .user.login, submitted_at: .submitted_at}'
 ```
 
-Get the most recent Amazon Q Developer review:
-
-```bash
-gh api repos/{owner}/{repo}/pulls/{pr}/reviews \
-  --jq '[.[] | select(.user.login == "amazon-q-developer[bot]")] | .[-1] | {id: .id, submitted_at: .submitted_at}'
-```
-
 Get the most recent Codex review:
 
 ```bash
@@ -68,9 +61,6 @@ gh api repos/{owner}/{repo}/pulls/{pr}/reviews \
 Add a comment to trigger bot rescans:
 
 ```bash
-# Amazon Q Developer
-gh pr comment {pr} --body "/q review"
-
 # Codex
 gh pr comment {pr} --body "/codex review"
 ```
@@ -237,9 +227,6 @@ gh api repos/{owner}/{repo}/pulls/{pr}/comments \
 
 4. **Trigger new review** (use appropriate bot command):
 ```bash
-# Amazon Q
-gh pr comment {pr} --body "/q review"
-
 # Codex
 gh pr comment {pr} --body "/codex review"
 ```
@@ -247,10 +234,6 @@ gh pr comment {pr} --body "/codex review"
 5. **Wait and check for new comments**:
 ```bash
 sleep 90
-# Check Amazon Q
-gh api repos/{owner}/{repo}/pulls/{pr}/reviews \
-  --jq '[.[] | select(.user.login == "amazon-q-developer[bot]")] | .[-1]'
-
 # Check Codex
 gh api repos/{owner}/{repo}/pulls/{pr}/reviews \
   --jq '[.[] | select(.user.login == "codex[bot]")] | .[-1]'

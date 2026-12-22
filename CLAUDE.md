@@ -329,7 +329,7 @@ spendsense/
 
 The `github-workflow` skill provides standardized guidance for the complete development workflow.
 
-**Trigger phrases**: "design a feature", "create UI mockup", "create a PR", "address review comments", "resolve review threads", "/q review", "/codex review", "merge PR", "push changes", "check CI status"
+**Trigger phrases**: "design a feature", "create UI mockup", "create a PR", "address review comments", "resolve review threads", "/codex review", "merge PR", "push changes", "check CI status"
 
 **Location**: `.claude/skills/github-workflow/SKILL.md`
 
@@ -337,7 +337,7 @@ The `github-workflow` skill provides standardized guidance for the complete deve
 - Design Canvas workflow using Pencil tool
 - Branch naming and commit conventions
 - PR creation and review process
-- Reviewer bot interaction (Amazon Q, Codex)
+- Reviewer bot interaction (Codex)
 - CI/CD check monitoring
 - Review thread management
 
