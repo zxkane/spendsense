@@ -1,6 +1,6 @@
 ---
 name: github-workflow
-description: This skill should be used when the user asks to "design a feature", "create UI mockup", "create a PR", "address review comments", "resolve review threads", "retrigger Q review", "/q review", "respond to Amazon Q", "/codex review", "respond to Codex", "handle reviewer findings", "merge PR", "push changes", "check CI status", or mentions design canvas, Pencil tool, PR workflow, code review, reviewer bots, or GitHub Actions checks.
+description: This skill should be used when the user asks to "design a feature", "create UI mockup", "create a PR", "address review comments", "resolve review threads", "/codex review", "respond to Codex", "handle reviewer findings", "merge PR", "push changes", "check CI status", or mentions design canvas, Pencil tool, PR workflow, code review, reviewer bots, or GitHub Actions checks.
 ---
 
 # GitHub Development Workflow
@@ -58,11 +58,11 @@ Step 9: WAIT FOR PR CHECKS
   - If PASS → Update PR checklist, proceed to Step 10
        ↓
 Step 10: ADDRESS REVIEWER BOT FINDINGS (必须回复+关闭)
-  - Review all bot comments (Amazon Q, Codex, etc.)
+  - Review all bot comments (Codex, etc.)
   - Fix issues OR explain why it's a false positive
   - ⚠️ MUST reply DIRECTLY to EACH comment thread
   - ⚠️ MUST resolve/close EACH conversation (even false positives)
-  - Retrigger review: /q review, /codex review
+  - Retrigger review: /codex review
        ↓
 Step 11: ITERATE UNTIL NO FINDINGS
   - Check for new bot findings
@@ -233,7 +233,6 @@ gh pr checks {pr_number}
 |-------|-------------|------------------|
 | CI / build-and-test | Build + unit tests | Fix code or update snapshots |
 | Security Scan | SAST, npm audit | Fix security issues |
-| Amazon Q Developer | Security review | Address findings, retrigger with `/q review` |
 | Codex | AI code review | Address findings, retrigger with `/codex review` |
 | Other review bots | Various checks | Address findings, retrigger per bot docs |
 
@@ -243,7 +242,6 @@ Multiple review bots can provide automated code review findings on PRs:
 
 | Bot | Trigger Command | Bot Username |
 |-----|-----------------|--------------|
-| Amazon Q Developer | `/q review` | `amazon-q-developer[bot]` |
 | Codex | `/codex review` | `codex[bot]` |
 | Other bots | See bot documentation | Varies |
 
@@ -259,7 +257,7 @@ Multiple review bots can provide automated code review findings on PRs:
    - **误报 (False Positive)** → 回复说明为何这是误报
 3. **必须直接回复每个 thread** - 使用 `in_reply_to` 回复，不是 PR 级别的 general comment
 4. **必须关闭每个 discussion** - 回复后使用 GraphQL mutation 标记为 resolved
-5. **触发重新审查** - 使用对应命令（如 `/q review`、`/codex review`）
+5. **触发重新审查** - 使用对应命令（如 `/codex review`）
 
 ### False Positive 处理规范
 
@@ -341,9 +339,6 @@ mutation {
 After addressing findings, trigger a new scan:
 
 ```bash
-# Amazon Q Developer
-gh pr comment {pr_number} --body "/q review"
-
 # Codex
 gh pr comment {pr_number} --body "/codex review"
 ```
@@ -357,7 +352,7 @@ Wait 60-90 seconds for the review to complete, then check for new comments.
 1. Address findings (fix code or explain design)
 2. Reply to each comment thread
 3. Resolve all threads
-4. Trigger review command (`/q review`, `/codex review`, etc.)
+4. Trigger review command (`/codex review`, etc.)
 5. Wait 60-90 seconds
 6. Check for new findings
 7. **If new findings → repeat from step 1**
@@ -465,7 +460,6 @@ The referenced file {filename} exists in the repository at {path}. This is a ref
 | Get comments | `gh api repos/{o}/{r}/pulls/{pr}/comments` |
 | Reply to comment | `gh api ... -X POST -F in_reply_to=<id>` |
 | Resolve thread | GraphQL `resolveReviewThread` mutation |
-| Trigger Q review | `gh pr comment {pr} --body "/q review"` |
 | Trigger Codex review | `gh pr comment {pr} --body "/codex review"` |
 | Check thread status | GraphQL query for `reviewThreads` |
 

@@ -98,7 +98,6 @@ feat(auth): added user auth.    # Past tense, has period
 
 | Bot | Purpose | Response Strategy |
 |-----|---------|-------------------|
-| Amazon Q Developer | Security and code review | Fix issues or explain design decisions |
 | Codex | AI code review | Fix issues or explain design decisions |
 | Dependabot | Dependency updates | Review and merge if safe |
 
